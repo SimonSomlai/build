@@ -1,0 +1,17 @@
+# /test — routes for the a11y and console gates.
+#
+# Format:
+#   one route per line, optionally followed by `| friendly-name`
+#   blank lines and lines starting with `#` are ignored.
+#
+# Routes can be absolute URLs OR root-relative paths. When relative,
+# the gate prepends BASE_URL (env var, or auto-detected from
+# playwright.config.* / test files — same resolution order as the
+# playwright gate).
+#
+# Examples:
+#   /
+#   /dashboard
+#   /leads | leads-page
+#   /orders/18 | order-detail
+#   http://localhost:8000/health

@@ -1,0 +1,6 @@
+{
+  "name": "build",
+  "version": "0.7.0",
+  "description": "Idea to running build: explore, sitemap, design handoff (Claude Design), roadmap, plan, implement, implement-loop, sprint, orchestrate, test, multi-mode review, next big goal, and /blueprint to run the whole chain",
+  "repository": "https://github.com/SimonSomlai/build"
+}

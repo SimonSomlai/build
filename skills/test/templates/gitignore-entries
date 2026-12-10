@@ -1,0 +1,16 @@
+# /test evidence bundles — never commit
+**/tests/_evidence/
+
+# /test Phase 3 — gate-specific artifacts
+# Visual baselines live under tests/visual/__snapshots__/ — those ARE tracked.
+# But the per-run actuals + diffs are ephemeral:
+**/tests/visual/__snapshots__/*-actual.png
+**/tests/visual/__snapshots__/*-diff.png
+.stryker-tmp/
+**/reports/mutation/
+.mutmut-cache/
+# Bundled scanner specs are copied in at runtime — never tracked
+**/tests/_a11y-scanner.py
+**/tests/_a11y-scanner.spec.ts
+**/tests/_console-capture.py
+**/tests/_console-capture.spec.ts

@@ -1,0 +1,12 @@
+{
+  "name": "build",
+  "owner": { "name": "SimonSomlai" },
+  "description": "Idea to running build in Claude Code.",
+  "plugins": [
+    {
+      "name": "build",
+      "source": "./",
+      "description": "explore -> sitemap -> design handoff -> roadmap -> plan -> implement-loop, plus /blueprint to run the chain"
+    }
+  ]
+}
