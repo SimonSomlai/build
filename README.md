@@ -16,7 +16,34 @@ One Claude Code plugin that takes an idea all the way to a running build.
 
 Every step stops for your OK. `/build:blueprint` with no argument works out where the chain is from the files in `plans/` and carries on.
 
-Other skills: `test`, `multi-mode-review`, `next-big-goal`, `build-discipline`. Agent: `build-executor`. Hooks: test read-only guard, open-loop notice.
+## Run order
+
+Or just run `/build:blueprint "<idea>"`, which walks steps 1-7 for you.
+
+| # | Skill | When |
+|---|---|---|
+| 0 | `/build:next-big-goal` | Optional: existing project, not sure what to build next |
+| 1 | `/build:explore` | Shape the idea |
+| 2 | `/build:sitemap` | Only if it has a UI |
+| 3 | `/build:design-handoff` -> design in Claude Design -> `/build:design-handoff ingest <bundle>` | Only if it has a UI |
+| 4 | `/build:roadmap` | Only if it needs more than one plan |
+| 5 | `/build:create-plan` | Once per roadmap component, in roadmap order |
+| 6 | Build, one of: | |
+| | `/build:implement` | Small plan that runs in one go |
+| | `/build:implement-loop` | Big plan that runs as a ticket queue |
+| | `/build:dispatch-sprint` | Several plans that don't touch the same files, run in parallel |
+| | `/build:orchestrate` | Optional: a session that steers the build from above |
+| 7 | `/build:test`, then `/build:multi-mode-review` | After each build, before you merge |
+
+`build-discipline` runs on its own whenever code is written.
+
+**Shortcuts:**
+- Small change: explore -> create-plan -> implement.
+- No UI: skip steps 2-3.
+
+## Also in the plugin
+
+Agent: `build-executor`. Hooks: test read-only guard, open-loop notice.
 
 ## Install
 
